@@ -1,0 +1,40 @@
+.wikis { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+.wikis h1 { text-align: center; margin: 0 0 8px; }
+.wikis-intro { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+.wikis-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.wikis-filter button { font: inherit; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.wikis-filter button:hover { border-color: var(--accent); }
+.wikis-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wikis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.server-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--c); background: var(--surface); color: var(--text); text-decoration: none; transition: transform 0.15s, border-color 0.15s, background 0.15s; }
+.server-card[hidden] { display: none; }
+.server-card:hover { transform: translateY(-2px); border-color: var(--c); background: var(--surface-2); }
+.sc-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+.sc-icon svg { width: 24px; height: 24px; }
+.sc-icon.big { display: flex; width: 72px; height: 72px; border-radius: 16px; margin: 0 auto 12px; }
+.sc-icon.big svg { width: 38px; height: 38px; }
+.sc-body { flex: 1; min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.sc-name { font-size: 1.05rem; }
+.sc-badge { font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.sc-soon { color: var(--accent-2); }
+.sc-planned { color: var(--accent); }
+.sc-closing { color: #ff6b6b; }
+.sc-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sc-tag { font-size: 0.82rem; color: var(--muted); }
+.sc-go { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.wikis-empty { text-align: center; color: var(--muted); margin-top: 24px; }
+.wikis.stub { text-align: center; }
+.wikis.stub .back { display: flex; width: fit-content; margin-left: auto; margin-right: auto; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; margin-bottom: 20px; }
+.wikis.stub .back:hover { color: var(--text); }
+.wikis.stub .back svg { width: 16px; height: 16px; }
+.stub-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.stub-text { color: var(--muted); max-width: 520px; margin: 16px auto; }
+.stub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 32px; }
+.stub-other { font-size: 1.05rem; margin-bottom: 10px; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pill { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--c); color: var(--text); text-decoration: none; font-size: 0.88rem; }
+.pill:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
+.wikis-note { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); border-left: 4px solid #ff6b6b; background: var(--surface); font-size: 0.92rem; }
+.all-wikis { margin: 0 0 12px; font-size: 0.92rem; }
+html[data-theme="light"] .sc-closing { color: #c0262d; }
+html[data-theme="light"] .wikis-note { border-left-color: #c0262d; }
