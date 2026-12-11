@@ -4,7 +4,7 @@ import re
 import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://nat688.github.io/Cubesia/'
-PAGES = ['index.html', 'wiki.html', 'patch.html', 'rules.html', 'vote.html', 'map.html', 'staff.html', 'prices.html', 'apply.html']
+PAGES = ['index.html', 'wiki.html', 'wikis.html', 'patch.html', 'rules.html', 'vote.html', 'map.html', 'staff.html', 'prices.html', 'apply.html']
 def last_change(rel):
     try:
         out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
