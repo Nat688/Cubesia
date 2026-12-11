@@ -1,0 +1,66 @@
+- id: survival
+  name: Survival
+  status: closing
+  date: "2027-01-01"
+  when: 1 Jan 2027
+  icon: trees
+  color: "#8957E5"
+  tagline: The current Cubesia server and its wiki.
+  url: wiki.html
+- id: steal-a-block
+  name: Steal a Block
+  status: soon
+  date: "2026-12-24"
+  when: 24 Dec 2026
+  icon: box
+  color: "#F0883E"
+  url: wiki-steal-a-block.html
+- id: steal-a-mob
+  name: Steal a Mob
+  status: planned
+  when: "2027"
+  icon: ghost
+  color: "#2DA44E"
+  url: wiki-steal-a-mob.html
+- id: one-block
+  name: One Block
+  status: planned
+  when: "2027"
+  icon: square
+  color: "#12B5CB"
+  url: wiki-one-block.html
+- id: tycoon
+  name: Tycoon
+  status: planned
+  when: "2027"
+  icon: coins
+  color: "#FBCA04"
+  url: wiki-tycoon.html
+- id: chunk-lock
+  name: Chunk Lock
+  status: planned
+  when: "2027"
+  icon: lock
+  color: "#1F6FEB"
+  url: wiki-chunk-lock.html
+- id: steal-a-spawner
+  name: Steal a Spawner
+  status: planned
+  when: "2028"
+  icon: skull
+  color: "#D73A4A"
+  url: wiki-steal-a-spawner.html
+- id: steal-an-egg
+  name: Steal an Egg
+  status: planned
+  when: "2029"
+  icon: egg
+  color: "#E5509F"
+  url: wiki-steal-an-egg.html
+- id: prison
+  name: Prison
+  status: planned
+  when: "2029"
+  icon: lock-keyhole
+  color: "#A0672B"
+  url: wiki-prison.html
