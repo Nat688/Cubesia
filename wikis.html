@@ -1,0 +1,35 @@
+---
+layout: default
+edit: true
+title: Wikis
+description: All Cubesia server wikis - Survival, Steal a Block, Steal a Mob, Steal a Spawner, Steal an Egg, One Block, Tycoon, Chunk Lock and Prison.
+---
+<link rel="stylesheet" type="text/css" href="styles/wikis.css">
+<body>
+	<main class="wikis">
+		<h1>Cubesia <span class="cubesia">wikis</span></h1>
+		<p class="wikis-intro">Cubesia is growing: every server gets its own wiki. Pick a server to read its wiki or to see when it opens.</p>
+		<div class="wikis-filter" role="group" aria-label="Filter servers">
+			<button type="button" data-filter="all" aria-pressed="true">All</button>
+			<button type="button" data-filter="soon" aria-pressed="false">Opening soon</button>
+			<button type="button" data-filter="planned" aria-pressed="false">Planned</button>
+			<button type="button" data-filter="closing" aria-pressed="false">Closing</button>
+		</div>
+		<div class="wikis-grid" id="wikisGrid">
+			{% for s in site.data.servers %}
+			<a class="server-card" href="{{ s.url }}" data-status="{{ s.status }}" style="--c: {{ s.color }}">
+				<span class="sc-icon"><i data-lucide="{{ s.icon }}"></i></span>
+				<span class="sc-body">
+					<strong class="sc-name">{{ s.name }}</strong>
+					<span class="sc-badge sc-{{ s.status }}">{% include server-badge.html s=s %}</span>
+					{% if s.date %}<span class="sc-count" data-date="{{ s.date }}" data-status="{{ s.status }}"></span>{% endif %}
+					{% if s.tagline %}<span class="sc-tag">{{ s.tagline }}</span>{% endif %}
+				</span>
+				<i data-lucide="arrow-right" class="sc-go"></i>
+			</a>
+			{% endfor %}
+		</div>
+		<p class="wikis-empty" id="wikisEmpty" hidden>No server in this category.</p>
+	</main>
+	<script src="scripts/wikis.js"></script>
+</body>

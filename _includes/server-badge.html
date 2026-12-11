@@ -1,0 +1,1 @@
+{% if include.s.status == 'closing' %}Closing {{ include.s.when }}{% elsif include.s.status == 'soon' %}Opens {{ include.s.when }}{% else %}Planned {{ include.s.when }}{% endif %}
