@@ -1,0 +1,19 @@
+{% assign s = site.data.servers | where: "id", page.server | first %}
+<link rel="stylesheet" type="text/css" href="styles/wikis.css">
+<body>
+	<main class="wikis stub" style="--c: {{ s.color }}">
+		<a class="back" href="wikis.html"><i data-lucide="arrow-left"></i>All wikis</a>
+		<span class="sc-icon big"><i data-lucide="{{ s.icon }}"></i></span>
+		<h1>{{ s.name }} <span class="cubesia">wiki</span></h1>
+		<p class="stub-meta"><span class="sc-badge sc-{{ s.status }}">{% include server-badge.html s=s %}</span>{% if s.date %}<span class="sc-count" data-date="{{ s.date }}" data-status="{{ s.status }}"></span>{% endif %}</p>
+		<p class="stub-text">The wiki of {{ s.name }} is not written yet. It will be published here before the server opens.</p>
+		<p class="stub-actions">
+			<a class="btn" href="wikis.html"><i data-lucide="layout-grid"></i>All wikis</a>
+			<a class="btn" href="wiki.html"><i data-lucide="book-marked"></i>Survival wiki</a>
+			<a class="btn" href="https://discord.com/invite/AAqBRQzJvZ" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Discord</a>
+		</p>
+		<h2 class="stub-other">Other wikis</h2>
+		<p class="pills">{% for o in site.data.servers %}{% unless o.id == s.id %}<a class="pill" href="{{ o.url }}" style="--c: {{ o.color }}">{{ o.name }}</a>{% endunless %}{% endfor %}</p>
+	</main>
+	<script src="scripts/wikis.js"></script>
+</body>
