@@ -14,6 +14,7 @@ Static website of the Cubesia Minecraft server, built with Jekyll and hosted on 
 - [11. Issues and labels](#11-issues-and-labels)
 - [12. Common tasks](#12-common-tasks)
 - [13. Known limits](#13-known-limits)
+- [14. Multi-server wikis](#14-multi-server-wikis)
 ## 1. Overview
 - Static site: no build step is needed on your machine, GitHub Pages runs Jekyll.
 - One layout (`_layouts/default.html`) is used by every page.
@@ -50,7 +51,9 @@ All settings are in `_config.yml`.
 | Page | Files | Notes |
 |---|---|---|
 | Home | `index.html`, `styles/index.css` | IP copy, counters, latest patch read from `patch.html` |
-| Wiki | `wiki.html`, `wiki.js`, `doc.js`, `wiki.css`, `wiki-fr.json` | Sections, table of contents, search, FR |
+| Wikis hub | `wikis.html`, `wikis.js`, `wikis.css`, `_data/servers.yml` | Cards of every server wiki, filter, countdowns (section 14) |
+| Wiki (Survival) | `wiki.html`, `wiki.js`, `doc.js`, `wiki.css`, `wiki-fr.json` | Sections, table of contents, search, FR |
+| Other wikis | `wiki-<id>.html`, `_includes/server-wiki.html` | Coming soon pages, one per server |
 | Patch | `patch.html`, `patch.js`, `patch.css` | Filters, expand and collapse, deep links |
 | Rules | `rules.html`, `rules.js`, `rules.css` | Tiles opening a dialog, `updated:` date in front matter |
 | Vote | `vote.html`, `vote.js`, `vote.css` | One timer per voting site, saved nickname |
@@ -157,20 +160,20 @@ All settings are in `_config.yml`.
 | `triage` | New issue | Posts a welcome comment |
 - Workflows that commit need **Settings, Actions, General, Workflow permissions: Read and write permissions**.
 ## 11. Issues and labels
-- Templates are in `.github/ISSUE_TEMPLATE/` and written in English.
+- Templates are Markdown files in `.github/ISSUE_TEMPLATE/`, written in English. `config.yml` disables blank issues.
 - Open one from https://github.com/Nat688/Cubesia/issues/new/choose
+### Templates
 | Template | Label |
 |---|---|
-| Bug Report | `bug` |
-| Feature Request | `enhancement` |
-| Question | `question` |
-| Not Found / Missing resource | `not-found` |
-| Translation issue | `translation` |
-| Wiki or rules content | `content` |
-| Prices issue | `prices` |
+| 🐛 Bug Report | `bug` |
+| ✨ Feature Request | `enhancement` |
+| 🌐 Translation Issue | `translation` |
+| 📖 Wiki / Rules Content | `content` |
+| 💰 Prices Issue | `prices` |
+### Labels
 - Every new issue also gets `needs-triage`.
-- Other labels: `accepted`, `in-progress`, `good first issue`, `wontfix`, `duplicate`.
-- To change labels, edit `.github/labels.json` and push, or run the `sync-labels` workflow.
+- Status labels: `accepted`, `in-progress`, `duplicate`, `wontfix`, `good first issue`.
+- To change labels, edit `.github/labels.json` and push, or run the `sync-labels` workflow. It creates and updates labels but never deletes one: remove old labels (`question`, `not-found`) by hand in the repository labels page.
 ## 12. Common tasks
 ### Add a patch
 1. Add a `<details id="patch-N">` block at the top of `patch.html`.
@@ -193,3 +196,33 @@ All settings are in `_config.yml`.
 - The prices page contains about 1500 rows, rows are rendered lazily with `content-visibility`.
 - Recent items can lack an icon on the wiki until it is updated.
 - The light mode was only checked on the main pages.
+## 14. Multi-server wikis
+- Every server has its own wiki. The hub `wikis.html` lists them and the header book icon opens it.
+- All servers are declared in `_data/servers.yml`, nothing else lists them.
+| Field | Meaning |
+|---|---|
+| `id` | Short id, also used in the page name `wiki-<id>.html` |
+| `name` | Display name |
+| `status` | `soon` (date known), `planned` (year only) or `closing` |
+| `date` | ISO date in quotes, optional. Enables the "Opens in N days" countdown |
+| `when` | Text shown in the badge (`24 Dec 2026`, `2027`) |
+| `icon` | Lucide icon name |
+| `color` | Accent color of the card |
+| `tagline` | Optional short text under the badge |
+| `url` | Page of the wiki |
+### Add a server
+1. Add an entry to `_data/servers.yml`.
+2. Copy an existing `wiki-<id>.html` file, change `title`, `description` and `server: <id>`.
+3. Push. The card and the "Other wikis" buttons appear automatically.
+### Turn a coming soon page into a real wiki
+1. Copy the structure of `wiki.html` (layout, `wiki.css`, `doc.css`, `wiki.js`, `doc.js`).
+2. Replace the line `{% include server-wiki.html %}` of `wiki-<id>.html` with the wiki content.
+3. Change `status` and `date` in `_data/servers.yml` when the server opens or closes.
+### Status of the servers
+| Server | Status |
+|---|---|
+| Survival | Closing 1 Jan 2027 (current wiki, `wiki.html`) |
+| Steal a Block | Opens 24 Dec 2026 |
+| Steal a Mob, One Block, Tycoon, Chunk Lock | Planned 2027 |
+| Steal a Spawner | Planned 2028 |
+| Steal an Egg, Prison | Planned 2029 |
