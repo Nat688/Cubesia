@@ -26,7 +26,7 @@ class PatchParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'details':
-            self.cur = {'title': '', 'date': a.get('data-date'), 'id': a.get('id'), 'items': []}
+            self.cur = {'title': '', 'date': a.get('data-date'), 'id': a.get('id'), 'server': a.get('data-server') or 'survival', 'items': []}
             self.patches.append(self.cur)
             self.depth = 0
         elif self.cur is None:
@@ -206,11 +206,12 @@ def main():
     ap.add_argument('--only-new', action='store_true')
     ap.add_argument('--out', default=os.path.join(ROOT, '_build', '_data.yml'))
     ap.add_argument('--feed')
+    ap.add_argument('--server', default='survival', help='server id whose patches go into the file (default: survival)')
     a = ap.parse_args()
-    patches = read_patches(a.html)
+    patches = [p for p in read_patches(a.html) if p['server'] == a.server]
     if not patches:
-        sys.exit('No patch found in ' + a.html)
-    print(f'{len(patches)} patches read from patch.html (newest: {patches[0]["title"]})')
+        sys.exit(f'No patch found for server {a.server} in ' + a.html)
+    print(f'{len(patches)} patches read from patch.html for {a.server} (newest: {patches[0]["title"]})')
     try:
         text, updated, added, warnings = build_yaml(patches, a.yaml, a.only_new)
     except ImportError:
