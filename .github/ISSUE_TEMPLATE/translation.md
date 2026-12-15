@@ -11,7 +11,7 @@ French (FR) or English (EN)?
 Missing translation, wrong translation, typo or inconsistent wording?
 ## Where is it?
 Page and section, or a link ending with the `#` anchor.
-Example: https://nat688.github.io/Cubesia/wiki.html#auction-house
+Example: https://nat688.github.io/Cubesia/wiki-survival.html#auction-house
 ## Current text
 Paste the text as it appears now.
 ## Proposed text
