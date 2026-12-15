@@ -6,9 +6,14 @@ description: Every Cubesia server patch and update, with the full list of what w
 ---
 <link rel="stylesheet" type="text/css" href="styles/patch.css">
 <link rel="stylesheet" type="text/css" href="styles/doc.css">
+<link rel="stylesheet" type="text/css" href="styles/wikis.css">
 <body>
 	<main class="patch">
 		<h1><span class="cubesia">Cubesia</span> server patch list</h1>
+		<div class="wiki-switch patch-servers" role="group" aria-label="Server">
+			{% for s in site.data.servers %}<button type="button" class="pill" data-server="{{ s.id }}" aria-pressed="false" style="--c: {{ s.color }}">{{ s.name }}</button>{% endfor %}
+		</div>
+		<p class="patch-server-empty" hidden>No patch notes yet for this server.</p>
 		<p class="legend">
 			<span class="tag new">New</span>
 			<span class="tag added">Added</span>

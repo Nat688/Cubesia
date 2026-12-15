@@ -38,3 +38,20 @@
 .all-wikis { margin: 0 0 12px; font-size: 0.92rem; }
 html[data-theme="light"] .sc-closing { color: #c0262d; }
 html[data-theme="light"] .wikis-note { border-left-color: #c0262d; }
+.wiki-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.ws-all { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.88rem; }
+.ws-all:hover { border-color: var(--accent); }
+.ws-all svg { width: 15px; height: 15px; }
+.pill.current { background: color-mix(in srgb, var(--c) 25%, transparent); font-weight: 700; }
+button.pill { background: transparent; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.patch-servers { justify-content: center; margin: 0 0 18px; }
+.patch-server-empty { text-align: center; color: var(--muted); margin: 24px 0; }
+.server-ip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+.stub .server-ip { justify-content: center; }
+.server-ip .ip-label { color: var(--muted); font-size: 0.88rem; }
+.ip-soon { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+.ip-box { display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.ip-box:hover { border-color: var(--accent); }
+.ip-box .ip-text { font-family: ui-monospace, Consolas, monospace; font-size: 0.92rem; }
+.ip-box .ip-action { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); font-size: 0.78rem; color: var(--muted); }
+.ip-box .ip-action svg { width: 14px; height: 14px; }

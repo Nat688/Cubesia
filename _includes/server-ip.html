@@ -1,0 +1,2 @@
+{% assign ipserver = site.data.servers | where: "id", include.id | first %}
+<div class="server-ip"><span class="ip-label">Server IP</span>{% if ipserver.ip %}<button type="button" class="ip-box" data-copy-ip="{{ ipserver.ip }}" aria-label="Copy server IP"><span class="ip-text">{{ ipserver.ip }}</span><span class="ip-action"><i data-lucide="copy"></i><span class="ip-copy">Copy</span></span></button>{% else %}<span class="ip-soon">Announced at launch</span>{% endif %}</div>

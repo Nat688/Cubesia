@@ -1,4 +1,5 @@
 (function () {
+	if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) { location.replace('wiki-survival.html' + location.hash); return; }
 	if (window.lucide) lucide.createIcons();
 	const today = new Date();
 	today.setHours(0, 0, 0, 0);

@@ -85,7 +85,7 @@
 		<a href="https://nat688.github.io/Cubesia/patch.html" class="btn">
 			<i data-lucide="history"></i>
 		</a>
-		<a href="https://nat688.github.io/Cubesia/wikis.html" class="btn" title="Wikis">
+		<a href="https://nat688.github.io/Cubesia/wiki.html" class="btn" title="Wikis" data-section="wiki">
 			<i data-lucide="book-marked"></i>
 		</a>
 		<a href="https://nat688.github.io/Cubesia/rules.html" class="btn">
@@ -108,9 +108,11 @@
 					let found = false;
 					document.querySelectorAll('header a').forEach(a => {
 						if (found || a.target === '_blank') return;
-						if (norm(new URL(a.href).pathname) === here) {
+						const name = here.split('/').pop();
+						const section = a.dataset.section && (name === a.dataset.section || name.startsWith(a.dataset.section + '-'));
+						if (section || norm(new URL(a.href).pathname) === here) {
 							a.classList.add('active');
-							a.setAttribute('aria-current', 'page');
+							a.setAttribute('aria-current', section && name !== a.dataset.section ? 'true' : 'page');
 							found = true;
 						}
 					});

@@ -30,7 +30,7 @@
 	document.querySelectorAll('.patch details').forEach(d => {
 		const name = d.querySelector('summary').textContent.trim();
 		seen[name] = (seen[name] || 0) + 1;
-		const id = seen[name] > 1 ? name + ' #' + seen[name] : name;
+		const id = d.id || (seen[name] > 1 ? name + ' #' + seen[name] : name);
 		if (id in saved) d.open = saved[id];
 		d.addEventListener('toggle', () => {
 			saved[id] = d.open;
@@ -73,12 +73,18 @@
 	});
 	const TYPES = ['new', 'added', 'fixed', 'change', 'removed'];
 	const tags = [...legend.querySelectorAll('.tag')];
+	const serverOf = d => d.dataset.server || 'survival';
+	const serverButtons = [...document.querySelectorAll('.patch-servers [data-server]')];
+	const serverEmpty = document.querySelector('.patch-server-empty');
+	const SKEY = 'cubesia-patch-server';
+	let server = 'survival';
 	let current = null;
 	let before = null;
 	function applyFilter(type) {
 		if (type && !before) before = new Map(cards.map(d => [d, d.open]));
 		let shown = 0;
 		cards.forEach(d => {
+			if (serverOf(d) !== server) { d.hidden = true; return; }
 			let any = false;
 			d.querySelectorAll(':scope > ul > li').forEach(li => {
 				const t = li.querySelector(':scope > .tag');
@@ -95,10 +101,13 @@
 			if (type && any) d.open = true;
 		});
 		if (!type && before) {
-			cards.forEach(d => { d.open = before.get(d); });
+			cards.forEach(d => { if (serverOf(d) === server) d.open = before.get(d); });
 			before = null;
 		}
-		empty.hidden = !type || shown > 0;
+		const hasCards = cards.some(d => serverOf(d) === server);
+		if (serverEmpty) serverEmpty.hidden = hasCards;
+		tools.hidden = !hasCards;
+		empty.hidden = !type || shown > 0 || !hasCards;
 		tags.forEach(tag => {
 			const on = !!type && tag.classList.contains(type);
 			tag.classList.toggle('active', on);
@@ -126,15 +135,36 @@
 			}
 		});
 	});
+	function setServer(id) {
+		if (!serverButtons.some(b => b.dataset.server === id)) id = 'survival';
+		server = id;
+		try { localStorage.setItem(SKEY, id); } catch (e) {}
+		serverButtons.forEach(b => {
+			const on = b.dataset.server === id;
+			b.classList.toggle('current', on);
+			b.setAttribute('aria-pressed', String(on));
+		});
+		applyFilter(current);
+	}
+	window.cubesiaPatchServer = { get: () => server, set: setServer };
+	serverButtons.forEach(b => b.addEventListener('click', () => {
+		setServer(b.dataset.server);
+		try { history.replaceState(null, '', '?server=' + b.dataset.server); } catch (e) {}
+	}));
 	let savedType = null;
 	try { savedType = localStorage.getItem(FKEY); } catch (e) {}
-	if (TYPES.includes(savedType)) { current = savedType; applyFilter(current); }
+	if (TYPES.includes(savedType)) current = savedType;
+	let startServer = new URLSearchParams(location.search).get('server');
+	if (!startServer) { try { startServer = localStorage.getItem(SKEY); } catch (e) {} }
+	setServer(startServer || 'survival');
 })();
 (function () {
 	function openFromHash() {
 		const id = decodeURIComponent(location.hash.slice(1));
 		const d = id && document.querySelector('.patch details[id="' + id + '"]');
 		if (!d) return;
+		const api = window.cubesiaPatchServer;
+		if (api && (d.dataset.server || 'survival') !== api.get()) api.set(d.dataset.server || 'survival');
 		d.hidden = false;
 		d.open = true;
 		setTimeout(() => d.scrollIntoView({ block: 'start' }), 50);

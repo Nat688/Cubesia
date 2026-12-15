@@ -26,7 +26,7 @@ edit: false
 			</div>
 			<div class="btn-container">
 				<a href="patch.html" class="btn3"><i data-lucide="history"></i>Patch</a>
-				<a href="wikis.html" class="btn3"><i data-lucide="book-marked"></i>Wikis</a>
+				<a href="wiki.html" class="btn3"><i data-lucide="book-marked"></i>Wikis</a>
 				<a href="rules.html" class="btn3"><i data-lucide="scale"></i>Rules</a>
 				<a href="vote.html" class="btn3"><i data-lucide="vote"></i>Vote</a>
 			</div>
@@ -42,32 +42,32 @@ edit: false
 		<section class="block">
 			<h2>What you will find</h2>
 			<div class="features">
-				<a class="feature" href="wiki.html#spawners">
+				<a class="feature" href="wiki-survival.html#spawners">
 					<i data-lucide="rabbit"></i>
 					<b>Spawners</b>
 					<span>Stack up to 10,000 spawners, with storage, XP and loot filter. No Silk Touch needed.</span>
 				</a>
-				<a class="feature" href="wiki.html#enchantments">
+				<a class="feature" href="wiki-survival.html#enchantments">
 					<i data-lucide="book"></i>
 					<b>Enchantments</b>
 					<span>More than 80 custom enchantments for armor, bows, tools, fishing rods and weapons.</span>
 				</a>
-				<a class="feature" href="wiki.html#auction-house">
+				<a class="feature" href="wiki-survival.html#auction-house">
 					<i data-lucide="gavel"></i>
 					<b>Auction House</b>
 					<span>Sell your items to other players at the price you choose, with every listing announced on Discord.</span>
 				</a>
-				<a class="feature" href="wiki.html#afkzone">
+				<a class="feature" href="wiki-survival.html#afkzone">
 					<i data-lucide="clock"></i>
 					<b>AFK Zone</b>
 					<span>A random reward for every minute spent there, even while you are away.</span>
 				</a>
-				<a class="feature" href="wiki.html#graves">
+				<a class="feature" href="wiki-survival.html#graves">
 					<i data-lucide="skull"></i>
 					<b>Graves</b>
 					<span>Your items and XP are kept safe in a grave for 10 minutes after you die.</span>
 				</a>
-				<a class="feature" href="wiki.html#vaults">
+				<a class="feature" href="wiki-survival.html#vaults">
 					<i data-lucide="vault"></i>
 					<b>Personal Vaults</b>
 					<span>Private double chests that only you can open, with the /pv command.</span>
@@ -167,12 +167,15 @@ edit: false
 				.then(r => r.text())
 				.then(html => {
 					const doc = new DOMParser().parseFromString(html, 'text/html');
-					const d = doc.querySelector('.patch details');
+					const SERVERS = { {% for s in site.data.servers %}"{{ s.id }}": "{{ s.name }}"{% unless forloop.last %}, {% endunless %}{% endfor %} };
+					const d = [...doc.querySelectorAll('.patch details')].reduce((best, x) => !best || (x.dataset.date || '') > (best.dataset.date || '') ? x : best, null);
 					if (!d) return;
 					const all = [...d.querySelectorAll('li')].filter(li => li.parentElement.parentElement === d);
 					const items = all.slice(0, 4);
 					if (!items.length) return;
-					const title = d.querySelector('summary').textContent.trim();
+					const srv = d.dataset.server || 'survival';
+					const base = d.querySelector('summary').textContent.trim();
+					const title = srv === 'survival' ? base : (SERVERS[srv] || srv) + ' - ' + base;
 					document.getElementById('patchTitle').textContent = title;
 					card.href = 'patch.html#' + (d.id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''));
 					const ul = document.getElementById('patchList');
