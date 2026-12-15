@@ -1,0 +1,4 @@
+<nav class="wiki-switch" aria-label="Cubesia wikis">
+<a class="ws-all" href="wiki.html"><i data-lucide="layout-grid"></i>All wikis</a>
+{% for o in site.data.servers %}<a class="pill{% if o.id == include.current %} current{% endif %}" href="{{ o.url }}" style="--c: {{ o.color }}"{% if o.id == include.current %} aria-current="page"{% endif %}>{{ o.name }}</a>{% endfor %}
+</nav>
