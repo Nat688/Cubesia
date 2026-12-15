@@ -51,8 +51,8 @@ All settings are in `_config.yml`.
 | Page | Files | Notes |
 |---|---|---|
 | Home | `index.html`, `styles/index.css` | IP copy, counters, latest patch read from `patch.html` |
-| Wikis hub | `wikis.html`, `wikis.js`, `wikis.css`, `_data/servers.yml` | Cards of every server wiki, filter, countdowns (section 14) |
-| Wiki (Survival) | `wiki.html`, `wiki.js`, `doc.js`, `wiki.css`, `wiki-fr.json` | Sections, table of contents, search, FR |
+| Wikis hub | `wiki.html`, `wikis.js`, `wikis.css`, `_data/servers.yml` | Cards of every server wiki, filter, countdowns (section 14) |
+| Wiki (Survival) | `wiki-survival.html`, `wiki.js`, `doc.js`, `wiki.css`, `wiki-fr.json` | Sections, table of contents, search, FR |
 | Other wikis | `wiki-<id>.html`, `_includes/server-wiki.html` | Coming soon pages, one per server |
 | Patch | `patch.html`, `patch.js`, `patch.css` | Filters, expand and collapse, deep links |
 | Rules | `rules.html`, `rules.js`, `rules.css` | Tiles opening a dialog, `updated:` date in front matter |
@@ -104,6 +104,10 @@ All settings are in `_config.yml`.
 - The first word of each item gives its label: New, Added, Fixed, Change, Removed.
 - On push, the workflow `build-patches` regenerates `_data.yml`.
 - Locally: `python _tools/build_patches.py --out _data.yml` (needs `pyyaml`), add `--feed feed.xml` to rebuild the RSS feed too.
+- Patches of other servers: add `data-server="<id>"` to the `<details>` (no attribute means `survival`) and use an id prefixed with the server, like `steal-a-block-patch-1`, so ids stay unique.
+- The page has one button per server (ids from `_data/servers.yml`). `patch.html?server=<id>` opens a server directly and a `#id` link switches to the right server.
+- The plugin file and the RSS feed only contain one server, `--server <id>` (default `survival`).
+- The home page shows the newest patch of all servers by date, with the server name when it is not Survival.
 ## 7. Prices and icons
 ### Updating prices
 1. Take the new `worth.yml` from the plugin.
@@ -180,7 +184,7 @@ All settings are in `_config.yml`.
 2. Add `data-patch="patch-N"` to the wiki sections that changed.
 3. Push, then check the Actions tab.
 ### Add a wiki section
-1. Add the heading with a unique `id` and its content in `wiki.html`.
+1. Add the heading with a unique `id` and its content in `wiki-survival.html`.
 2. Add the French texts to `scripts/wiki-fr.json`.
 3. Run `python _tools/check_site.py`.
 ### Update the rules
@@ -197,7 +201,9 @@ All settings are in `_config.yml`.
 - Recent items can lack an icon on the wiki until it is updated.
 - The light mode was only checked on the main pages.
 ## 14. Multi-server wikis
-- Every server has its own wiki. The hub `wikis.html` lists them and the header book icon opens it.
+- Every server has its own wiki. The hub `wiki.html` lists them and the header book icon always opens it, from any wiki page.
+- The Survival wiki is `wiki-survival.html`. Old links like `wiki.html#voting` still work: the hub redirects any `#anchor` it does not contain to `wiki-survival.html#anchor`.
+- `_includes/wiki-switcher.html` is the row of buttons (All wikis and one per server) shown at the top of a wiki, pass `current="<id>"`.
 - All servers are declared in `_data/servers.yml`, nothing else lists them.
 | Field | Meaning |
 |---|---|
@@ -208,20 +214,21 @@ All settings are in `_config.yml`.
 | `when` | Text shown in the badge (`24 Dec 2026`, `2027`) |
 | `icon` | Lucide icon name |
 | `color` | Accent color of the card |
+| `ip` | Optional server IP. Shown with a copy button on the wiki of that server, empty shows "Announced at launch" |
 | `tagline` | Optional short text under the badge |
 | `url` | Page of the wiki |
 ### Add a server
 1. Add an entry to `_data/servers.yml`.
 2. Copy an existing `wiki-<id>.html` file, change `title`, `description` and `server: <id>`.
-3. Push. The card and the "Other wikis" buttons appear automatically.
+3. Push. The card, the "Other wikis" buttons and the server button on the patch page appear automatically.
 ### Turn a coming soon page into a real wiki
-1. Copy the structure of `wiki.html` (layout, `wiki.css`, `doc.css`, `wiki.js`, `doc.js`).
+1. Copy the structure of `wiki-survival.html` (layout, `wiki.css`, `doc.css`, `wiki.js`, `doc.js`).
 2. Replace the line `{% include server-wiki.html %}` of `wiki-<id>.html` with the wiki content.
 3. Change `status` and `date` in `_data/servers.yml` when the server opens or closes.
 ### Status of the servers
 | Server | Status |
 |---|---|
-| Survival | Closing 1 Jan 2027 (current wiki, `wiki.html`) |
+| Survival | Closing 1 Jan 2027 (current wiki, `wiki-survival.html`) |
 | Steal a Block | Opens 24 Dec 2026 |
 | Steal a Mob, One Block, Tycoon, Chunk Lock | Planned 2027 |
 | Steal a Spawner | Planned 2028 |
