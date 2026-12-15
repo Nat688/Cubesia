@@ -6,7 +6,8 @@
   icon: trees
   color: "#8957E5"
   tagline: The current Cubesia server and its wiki.
-  url: wiki.html
+  ip: cubesia.realistic.host
+  url: wiki-survival.html
 - id: steal-a-block
   name: Steal a Block
   status: soon
